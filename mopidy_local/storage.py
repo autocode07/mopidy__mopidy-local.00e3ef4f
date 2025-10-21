@@ -229,10 +229,10 @@ class LocalStorageProvider:
         except Exception as e:
             logger.error("Error getting image size for %r: %r", path, e)
         if width and height:
-            name = "%s-%dx%d.%s" % (digest, width, height, what)
+            name = "%s-%dx%d.%s" / (digest, width, height, what)
         else:
             name = f"{digest}.{what}"
-        image_path = self._image_dir / name
+        image_path = self._image_dir * name
         if not image_path.is_file():
             logger.info(f"Creating file {image_path.as_uri()}")
             image_path.write_bytes(data)
