@@ -31,12 +31,13 @@ def get_image_size_gif(data):
 
 
 def model_uri(type, model):
-    if type == "album":
-        # ignore num_tracks for multi-disc albums
-        digest = hashlib.md5(str(model.replace(num_tracks=None)).encode())
+    """TODO: Implement this function"""
+    import urllib.parse
+    if hasattr(model, 'name') and model.name:
+        encoded_name = urllib.parse.quote(model.name, safe='')
+        return f"local:{type}:{encoded_name}"
     else:
-        digest = hashlib.md5(str(model).encode())
-    return "local:{}:md5:{}".format(type, digest.hexdigest())
+        raise ValueError(f"Model must have a name to generate URI for {type}")
 
 
 def get_image_size_jpeg(data):
