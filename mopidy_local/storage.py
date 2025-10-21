@@ -182,8 +182,6 @@ class LocalStorageProvider:
 
     def _cleanup_images(self):
         logger.info("Cleaning up image directory")
-        with self._connect() as c:
-            uris = set(schema.get_image_uris(c))
         for image_path in self._image_dir.glob("**/*"):
             if uritools.urijoin(self._base_uri, image_path.name) not in uris:
                 logger.info(f"Deleting file {image_path.as_uri()}")
