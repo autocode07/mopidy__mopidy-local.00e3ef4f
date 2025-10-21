@@ -112,16 +112,6 @@ class LocalStorageProvider:
         self._connection.commit()
         return True
 
-    def close(self):
-        if self._connection:
-            schema.cleanup(self._connection)
-            self._connection.commit()
-            self._connection.close()
-            self._connection = None
-        else:
-            logger.error("Attempting to close while not connected")
-        self._cleanup_images()
-
     def clear(self):
         logger.info("Clearing image directory")
         try:
