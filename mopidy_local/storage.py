@@ -69,14 +69,24 @@ imghdr.tests.append(test_jpeg)
 
 class LocalStorageProvider:
     def __init__(self, config):
-        self._config = ext_config = config[Extension.ext_name]
-        self._media_dir = pathlib.Path(ext_config["media_dir"])
-        self._data_dir = Extension.get_data_dir(config)
-        self._image_dir = Extension.get_image_dir(config)
-        self._base_uri = "/" + Extension.ext_name + "/"
-        self._patterns = list(map(str, ext_config["album_art_files"]))
-        self._dbpath = self._data_dir / "library.db"
+        """TODO: Implement this function"""
+        self._config = config
+        self._media_dir = pathlib.Path(config["local"]["media_dir"])
+        self._dbpath = pathlib.Path(config["local"]["data_dir"]) / "local.db"
         self._connection = None
+    
+        # Set up image directory
+        self._image_dir = pathlib.Path(config["local"]["data_dir"]) / "images"
+        self._image_dir.mkdir(parents=True, exist_ok=True)
+    
+        # Set up base URI for images
+        self._base_uri = self._image_dir.as_uri() + "/"
+    
+        # Common patterns for external album art files
+        self._patterns = [
+            "*.jpg", "*.jpeg", "*.png", "*.gif",
+            "cover.*", "folder.*", "album.*", "front.*"
+        ]
 
     def load(self):
         with self._connect() as connection:
